@@ -1,4 +1,4 @@
-﻿# StreamingInfo Class
+# StreamingInfo Class
 
 The StreamingInfo Class contains most settings of the library, and you should not keep a copy of it, when needed request it by calling `streamingInfo` function.
 
