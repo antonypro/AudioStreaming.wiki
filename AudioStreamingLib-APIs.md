@@ -1,8 +1,8 @@
-﻿# AudioStreamingLib APIs
+# AudioStreamingLib APIs
 
 ## Signals:
 
-    void connected(QHostAddress,Qstring)
+    void connected(QHostAddress,QString)
 
 Tells that a new connection is done and inform the address and the ID.
 
@@ -12,7 +12,7 @@ Tells that a new connection is done and inform the address and the ID.
 Tells some peer was disconnected and the address.
 
 ***
-    void pending(QHostAddress,Qstring)
+    void pending(QHostAddress,QString)
 
 Tells that are a client asking for permission to connect.
 Answer calling `acceptConnection` to accept or `rejectConnection` to reject.
@@ -76,7 +76,7 @@ The library has stopped.
 ***
     void error(QString)
 
-The library has stopped due to a error, most times a description of the error is available, otherwise the error is empty.
+The library has stopped due to an error, most times a description of the error is available, otherwise the error is empty.
 
 ***
 ## Public:
@@ -93,8 +93,44 @@ Destroys the instance.
 ***
     static bool generateAsymmetricKeys(QByteArray *private_key, QByteArray *public_key)
 
-Static function to create asymmetric keys needed by `setKeys`.
+Function to create asymmetric keys needed by `setKeys`.
 
+***
+    static qint64 timeToSize(qint64 ms_time, int channel_count, int sample_size, int sample_rate);
+	
+Returns the size in bytes of the audio time. Given channel count, sample size and sample rate.
+	
+***
+    static qint64 timeToSize(qint64 ms_time, const QAudioFormat &format);
+	
+Returns the size in bytes of the audio time. Given `QAudioFormat`.
+	
+***
+    static qint64 sizeToTime(qint64 bytes, int channel_count, int sample_size, int sample_rate);
+	
+Returns the time of audio in ms of the audio size in bytes.	
+	
+***
+    static qint64 sizeToTime(qint64 bytes, const QAudioFormat &format);
+	
+Returns the time of audio in ms of the audio size in bytes.	
+	
+***
+    static QByteArray convertFloatToInt16(const QByteArray &data);
+	
+Helper function to convert float samples to signed integer 16 bits samples.	
+	
+***
+    static QByteArray convertInt16ToFloat(const QByteArray &data);
+	
+Helper function to convert signed integer 16 bits samples to float samples.	
+	
+***
+
+    static QByteArray mixFloatAudio(const QByteArray &data1, const QByteArray &data2);
+	
+Helper function to mix the two float audio data into one data.
+	
 ***
 ## Public Slots:
 
@@ -108,7 +144,7 @@ Initialize the library with the given `StreamingInfo` settings.
 Stops the library, note that is called by destructor.  
 
 ***
-    bool isRunning() const
+    bool isRunning()
 
 Verify if library is currently running.  
 
@@ -169,7 +205,7 @@ If callback mode is enabled this function is used to feed back the input with da
 If callback mode is enabled this function is used to feed back the output with data.
 
 ***
-    bool isInputMuted() const
+    bool isInputMuted()
 
 Tells if input audio is currently muted.
 
@@ -179,7 +215,7 @@ Tells if input audio is currently muted.
 Mute the audio input.
 
 ***
-    int volume() const
+    int volume()
 
 Returns the current output volume.
 
@@ -189,26 +225,26 @@ Returns the current output volume.
 Set the output volume with 0 as mute and 100 the loudest volume.
 
 ***
-    StreamingInfo streamingInfo() const
+    StreamingInfo streamingInfo()
 
 Returns a copy of current state of the `StreamingInfo` class.
 
 ***
-    QList<QHostAddress> connectionsList() const
+    QList<QHostAddress> connectionsList()
 
 Returns a list of connected clients only useful in server mode.
 
 ***
-    bool isReadyToWriteExtraData() const
+    bool isReadyToWriteExtraData()
 
 Tell if writeExtraDataResult was called by all clients or by server and it's ready for subsequent arbitrary data.
 
 ***
-    QAudioFormat audioFormat() const
+    QAudioFormat audioFormat()
 
-Function to query the audio format used after the resampler and used with Opus codec, if not using Opus, this will be always the same as `inputAudioFormat`.
+Function to query the audio format used after the re sampler and used with Opus codec, if not using Opus, this will be always the same as `inputAudioFormat`.
 
 ***
-    QAudioFormat inputAudioFormat() const
+    QAudioFormat inputAudioFormat()
 
 Function to query the audio format used to feed the input data, may be different than `audioFormat` if using Opus codec.
