@@ -29,14 +29,17 @@ The possible values are:
     BroadcastClient,
     BroadcastServer,
     WalkieTalkieClient,
-    WalkieTalkieServer
+    WalkieTalkieServer,
+    WebClient
 
 The default value is Undefined.
 
 ***
     void setTimeToBuffer(qint32 ms_time)
 
-Sets the output audio time to buffer. To play with the lowest delay set it to 0.
+Sets the output audio time to buffer. To play with the lowest delay set it to 0. 
+
+**Note:** If you set a value lower than 10 ms it will be reduced to 0 internally.
 
 ***
     void setInputDeviceType(const AudioDeviceType &input_type)
@@ -102,6 +105,8 @@ Enable callback input and output audio data, you’ll receive the audio through 
 Enable get audio input and output, if using Opus returns input audio after resampler in the `veryInputData` SIGNAL, and output audio immediately before play audio. In the `veryOutputData`
 
 ***
-    void setSslEnabled(bool enable)
+    void setEncryptionEnabled(bool enable)
 
-Sets if ssl is enabled or not, note that the OpenSsl must be available to successfully start ssl server or ssl client.
+Sets if encryption is enabled or not, note that the OpenSsl must be available to successfully start a encrypted server or client.
+
+**Note:** this function replaces the `setSslEnabled` function.
