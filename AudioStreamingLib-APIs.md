@@ -7,6 +7,11 @@
 Tells that a new connection is done and inform the address and the ID.
 
 ***
+    void connectedToServer(QByteArray)
+
+Tells that a connection with the WebServer is done and return the SHA-256 hash code of the server certificate.
+
+***
     void disconnected(QHostAddress)
 
 Tells some peer was disconnected and the address.
@@ -81,7 +86,7 @@ The library has stopped due to an error, most times a description of the error i
 ***
 ## Public:
 
-    explicit AudioStreamingLibCore(QObject *parent = 0)
+    explicit AudioStreamingLibCore(QObject *parent = nullptr)
 
 Creates the instance.
 
@@ -154,13 +159,6 @@ Verify if library is currently running.
 Create an instance of class for searching peers on local network and returns a pointer to it. It will be auto deleted before one second, also calling the function while discover client instance is running will delete the instance and return a pointer to a new instance.
 
 ***
-    void setKeys(const QByteArray &private_key, const QByteArray &public_key)
-
-Sets the public and private key for Ssl connection, only needed in server mode.
-
-**Note:** this **must** be called **after** calling `start` and **before** calling `listen`, and with the Ssl option enabled.
-
-***
     void listen(quint16 port, bool auto_accept = true, const QByteArray &password = QByteArray(), int max_connections = 30)
 
 Start listening state with the given port, auto accept connections choice, optional password and maximum connections (Walkie Talkie Server ignore this option and always accepts only one connection).
@@ -170,9 +168,23 @@ Start listening state with the given port, auto accept connections choice, optio
 ***
     void connectToHost(const QString &host, quint16 port, const QByteArray &password = QByteArray())
     
-Starts the connection with the given host, port, and password if in Ssl mode.
+Starts the connection with the given host, port, and password if in Ssl mode. 
+
+Also used to connect to the WebServer.
 
 **Note:** this **must** be called **after** calling `start` with some client work mode option.
+
+***
+    void connectToPeer(const QString &ID)
+    
+Asks the WebServer to start a conversation with the specified ID.
+
+**Note:** this **must** be called **after** calling `connectToHost` and after a successful connection to a compatible WebServer.
+
+***
+    void acceptSslCertificate()
+
+Accepts the certificate gave by WebServer.
 
 ***
     void acceptConnection()
