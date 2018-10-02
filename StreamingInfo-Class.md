@@ -77,7 +77,7 @@ Only use if in server mode, in client mode it will be got by the server.
 
 Set the audio format after resampling if using Opus, otherwise equals to audio format.
 
-**DO NOT** set this setting, it will be automatically filled in client/server modes based on input audio format.
+**DO NOT** change this setting, it will be automatically filled in client/server modes based on input audio format.
 
 ***
     void setInputDeviceInfo(const QAudioDeviceInfo &dev_info)
