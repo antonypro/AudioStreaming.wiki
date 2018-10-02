@@ -23,6 +23,14 @@ Tells that are a client asking for permission to connect.
 Answer calling `acceptConnection` to accept or `rejectConnection` to reject.
 
 ***
+    void webClientLoggedIn()
+
+Client successfully logged to server.
+***
+    void webClientWarning(QString)
+
+Warning gave by server.
+***
     void inputData(QByteArray)
 
 Receive the input data if callback mode is enabled.
@@ -94,11 +102,6 @@ Creates the instance.
     ~AudioStreamingLibCore()
 
 Destroys the instance.
-
-***
-    static bool generateAsymmetricKeys(QByteArray *private_key, QByteArray *public_key)
-
-Function to create asymmetric keys needed by `setKeys`.
 
 ***
     static qint64 timeToSize(qint64 ms_time, int channel_count, int sample_size, int sample_rate);
