@@ -102,7 +102,14 @@ Enable callback input and output audio data, you’ll receive the audio through 
 ***
     void setGetAudioEnabled(bool enable)
 
-Enable get audio input and output, if using Opus returns input audio after resampler in the `veryInputData` SIGNAL, and output audio immediately before play audio. In the `veryOutputData`
+Enable get audio input and output, if using Opus returns input audio after resampler in the `veryInputData` SIGNAL, and output audio immediately before play audio, in the `veryOutputData` SIGNAL.
+
+***
+    void setListenAudioInputEnabled(bool enable)
+
+If enabled this route the input audio data to the output device, so you can listen what you are streaming.
+
+**Note:** this function have effect only in `BroadcastServer` mode!
 
 ***
     void setEncryptionEnabled(bool enable)
