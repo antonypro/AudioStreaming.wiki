@@ -26,10 +26,12 @@ Answer calling `acceptConnection` to accept or `rejectConnection` to reject.
     void webClientLoggedIn()
 
 Client successfully logged to server.
+
 ***
     void webClientWarning(QString)
 
 Warning gave by server.
+
 ***
     void inputData(QByteArray)
 
@@ -87,6 +89,11 @@ SIGNAL used to tell that the all peers have called `writeExtraDataResult`.
 The library has stopped.
 
 ***
+	void commandXML(QByteArray)
+
+Got a XML command from WebServer.
+
+***
     void error(QString)
 
 The library has stopped due to an error, most times a description of the error is available, otherwise the error is empty.
@@ -104,40 +111,46 @@ Creates the instance.
 Destroys the instance.
 
 ***
-    static qint64 timeToSize(qint64 ms_time, int channel_count, int sample_size, int sample_rate);
+    static qint64 timeToSize(qint64 ms_time, int channel_count, int sample_size, int sample_rate)
 	
 Returns the size in bytes of the audio time. Given channel count, sample size and sample rate.
 	
 ***
-    static qint64 timeToSize(qint64 ms_time, const QAudioFormat &format);
+    static qint64 timeToSize(qint64 ms_time, const QAudioFormat &format)
 	
 Returns the size in bytes of the audio time. Given `QAudioFormat`.
 	
 ***
-    static qint64 sizeToTime(qint64 bytes, int channel_count, int sample_size, int sample_rate);
+    static qint64 sizeToTime(qint64 bytes, int channel_count, int sample_size, int sample_rate)
 	
 Returns the time of audio in ms of the audio size in bytes.	
 	
 ***
-    static qint64 sizeToTime(qint64 bytes, const QAudioFormat &format);
+    static qint64 sizeToTime(qint64 bytes, const QAudioFormat &format)
 	
 Returns the time of audio in ms of the audio size in bytes.	
 	
 ***
-    static QByteArray convertFloatToInt16(const QByteArray &data);
+    static QByteArray convertFloatToInt16(const QByteArray &data)
 	
 Helper function to convert float samples to signed integer 16 bits samples.	
 	
 ***
-    static QByteArray convertInt16ToFloat(const QByteArray &data);
+    static QByteArray convertInt16ToFloat(const QByteArray &data)
 	
 Helper function to convert signed integer 16 bits samples to float samples.	
 	
 ***
 
-    static QByteArray mixFloatAudio(const QByteArray &data1, const QByteArray &data2);
+    static QByteArray mixFloatAudio(const QByteArray &data1, const QByteArray &data2)
 	
 Helper function to mix the two float audio data into one data.
+	
+***
+
+    static QString EigenInstructionsSet()	
+    
+Get the current Eigen instructions set.
 	
 ***
 ## Public Slots:
@@ -178,16 +191,21 @@ Also used to connect to the WebServer.
 **Note:** this **must** be called **after** calling `start` with some client work mode option.
 
 ***
+    void writeCommandXML(const QByteArray &XML)
+    
+Write command to WebServer in XML format.
+
+***
     void connectToPeer(const QString &ID)
     
 Asks the WebServer to start a conversation with the specified ID.
 
-**Note:** this **must** be called **after** calling `connectToHost` and after a successful connection to a compatible WebServer.
-
 ***
-    void acceptSslCertificate()
+    void disconnectFromPeer()
+    
+Disconnect from conversation with peer.
 
-Accepts the certificate gave by WebServer.
+**Note:** this does not disconnect you from the WebServer. And once time disconnected from some peer you can call or receive calling requests from another peer.
 
 ***
     void acceptConnection()
@@ -198,6 +216,11 @@ Accept new pending connection in response to `pending` SIGNAL.
     void rejectConnection()
 
 Reject new pending connection in response to `pending` SIGNAL.
+
+***
+    void acceptSslCertificate()
+
+Accepts the certificate gave by WebServer.
 
 ***
     void writeExtraData(const QByteArray &data)
