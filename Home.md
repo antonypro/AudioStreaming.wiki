@@ -1,3 +1,3 @@
 Welcome to the AudioStreamingLib wiki!
 
-Here you can find info of the APIs of AudioStreamingLib!
+Here you can find info of the usage of AudioStreamingLib!
