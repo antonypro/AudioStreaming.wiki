@@ -3,7 +3,7 @@
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
 `class `[`AudioStreamingLibCore`](#class_audio_streaming_lib_core) | The [AudioStreamingLibCore](#class_audio_streaming_lib_core) class is the bridge between your app and the internals of the AudioStreamingLib.
-`class `[`StreamingInfo`](#class_streaming_info) | The [StreamingInfo](#class_streaming_info) class contains most settings of the library.
+`class `[`AudioStreamingLibInfo`](#class_audio_streaming_lib_info) | The [AudioStreamingLibInfo](#class_audio_streaming_lib_info) class contains most settings of the library. This class replaces `StreamingInfo`.
 
 # class `AudioStreamingLibCore` 
 
@@ -36,12 +36,15 @@ The [AudioStreamingLibCore](#class_audio_streaming_lib_core) class is the bridge
 `{signal} public void `[`adjustSettings`](#class_audio_streaming_lib_core_1a820267e8eeff2871698443175654352a)`()` | The audio settings is ready to being used.
 `{signal} public void `[`extraDataWritten`](#class_audio_streaming_lib_core_1aaada48a7e8249fbba0ed92cf25b858d5)`()` | SIGNAL used to tell that the all peers have called *[writeExtraDataResult()](#class_audio_streaming_lib_core_1af926b91f7436015ce06e8eaf36d4577a)*.
 `{signal} public void `[`finished`](#class_audio_streaming_lib_core_1a4fa60c376beb24b0c073b8189a843b56)`()` | The library has stopped.
-`{signal} public void `[`commandXML`](#class_audio_streaming_lib_core_1a1e9388d9d87298d63fff77070bf4caa1)`(QByteArray)` | Got a XML command from WebServer.
+`{signal} public void `[`commandXML`](#class_audio_streaming_lib_core_1a1e9388d9d87298d63fff77070bf4caa1)`(QByteArray)` | Got an XML command from WebServer.
+`{signal} public void `[`warning`](#class_audio_streaming_lib_core_1a07b23a13cd7dd3eec97d3c0edafcaae8)`(QString)` | The library has generated a warning, but not stopped.
 `{signal} public void `[`error`](#class_audio_streaming_lib_core_1a9fd8ad0a112fe734602388792f791c93)`(QString)` | The library has stopped due to an error.
-`{slot} public bool `[`start`](#class_audio_streaming_lib_core_1a3d558dcab3b73e51df385b98c9972ef4)`(const `[`StreamingInfo`](#class_streaming_info)` & streaming_info)` | Initialize the library with the given *[StreamingInfo](#class_streaming_info)* settings.
+`{slot} public bool `[`start`](#class_audio_streaming_lib_core_1a03dccda2112a2476ca1d684865382aeb)`(const `[`AudioStreamingLibInfo`](#class_audio_streaming_lib_info)` & streaming_info)` | Initialize the library with the given *[AudioStreamingLibInfo](#class_audio_streaming_lib_info)* settings.
 `{slot} public void `[`stop`](#class_audio_streaming_lib_core_1aa4662f0b655ccc4036bdfbd577037298)`()` | Stops the library, note that is called by destructor.
 `{slot} public bool `[`isRunning`](#class_audio_streaming_lib_core_1a01160a2dd04b564fcb76e8c994c48e61)`()` | Verify if library is currently running.
-`{slot} public DiscoverClient * `[`discoverInstance`](#class_audio_streaming_lib_core_1aef6c2f05fc0075568598913ef93ee33f)`(int time_to_destroy)` | Create an instance of class for searching peers on local network and returns a pointer to the instance.
+`{slot} public void `[`changeInputDevice`](#class_audio_streaming_lib_core_1a2aaa78c218c5b68bd43e1e24f6f2423c)`(const QAudioDeviceInfo & dev_info)` | If some input device is already running, change the input device to `dev_info`.
+`{slot} public void `[`changeOutputDevice`](#class_audio_streaming_lib_core_1a3e3855e0f5a0b42153703f2fbb90d432)`(const QAudioDeviceInfo & dev_info)` | If some output device is already running, change the output device to `dev_info`.
+`{slot} public DiscoverClient * `[`discoverInstance`](#class_audio_streaming_lib_core_1aef6c2f05fc0075568598913ef93ee33f)`(int time_to_destroy)` | Create an instance of a class for searching peers on local network and returns a pointer to this instance.
 `{slot} public void `[`listen`](#class_audio_streaming_lib_core_1af41fa145fc7599e095a63b449126d404)`(quint16 port,bool auto_accept,const QByteArray & password,int max_connections)` | Start listening state
 `{slot} public void `[`connectToHost`](#class_audio_streaming_lib_core_1a978ba8a79af98f0febd4275a892e59e7)`(const QString & host,quint16 port,const QByteArray & password)` | Starts the connection with the given host, port, and password if in Encrypted mode.
 `{slot} public void `[`writeCommandXML`](#class_audio_streaming_lib_core_1a06be1e1e77ccdafec6df6fac7df9279f)`(const QByteArray & XML)` | Write command to WebServer in XML format.
@@ -57,8 +60,8 @@ The [AudioStreamingLibCore](#class_audio_streaming_lib_core) class is the bridge
 `{slot} public bool `[`isInputMuted`](#class_audio_streaming_lib_core_1a8431f4672e6b41c9d325658f620e4f67)`()` | Tells if input audio is currently muted.
 `{slot} public void `[`setInputMuted`](#class_audio_streaming_lib_core_1a3b067896f2e4f18dc56e81ce08f533aa)`(bool mute)` | Mute the audio input.
 `{slot} public int `[`volume`](#class_audio_streaming_lib_core_1ac9cf9fe9907e14625b6301c9987d449b)`()` | Returns the current output volume.
-`{slot} public void `[`setVolume`](#class_audio_streaming_lib_core_1a3e7f6711514e395cb6a45d6975d991c1)`(int volume)` | Set the output volume with 0 as mute and 100 the loudest volume.
-`{slot} public `[`StreamingInfo`](#class_streaming_info)` `[`streamingInfo`](#class_audio_streaming_lib_core_1a8d047b415c0521cab974cdcb8df4fe26)`()` | Returns a copy of current state of the *[StreamingInfo](#class_streaming_info)* class.
+`{slot} public void `[`setVolume`](#class_audio_streaming_lib_core_1a3e7f6711514e395cb6a45d6975d991c1)`(int volume)` | Set the output volume with 0 as mute and 100 the loudest volume with attenuation and 150 with attenuation ignored.
+`{slot} public `[`AudioStreamingLibInfo`](#class_audio_streaming_lib_info)` `[`audioStreamingLibInfo`](#class_audio_streaming_lib_core_1a99340dc5cc72679aec6c63e557eb2ae6)`()` | Returns a copy of current state of the *[AudioStreamingLibInfo](#class_audio_streaming_lib_info)* class.
 `{slot} public QList< QHostAddress > `[`connectionsList`](#class_audio_streaming_lib_core_1a942a7595f7923f23b7f325207a7c2e94)`()` | Returns a list of connected clients only useful in server mode.
 `{slot} public bool `[`isReadyToWriteExtraData`](#class_audio_streaming_lib_core_1a5adcf441aa13faa6b2a4d659293bef9a)`()` | Tell if writeExtraDataResult was called by all clients or by server and it's ready for subsequent extra data.
 `{slot} public QAudioFormat `[`audioFormat`](#class_audio_streaming_lib_core_1ae4fe05867863a9f7391908fd294722ef)`()` | Function to query the audio format used after the re sampler and used with Opus codec, if not using Opus, this will be always the same as *[inputAudioFormat()](#class_audio_streaming_lib_core_1ae653ea1b3975dae07ff3451924af13d1)*.
@@ -104,7 +107,7 @@ Warning gave by server.
 
 Receive the input data if callback mode is enabled.
 
-**Note:** Remember that you need to feedback the data by calling *[inputDataBack()](#class_audio_streaming_lib_core_1a5c4be7b8585abbea38513d72d32d05d2)*
+**Note:** Remember that you need to feedback the data by calling *[inputDataBack()](#class_audio_streaming_lib_core_1a5c4be7b8585abbea38513d72d32d05d2)*.
 
 #### `{signal} public void `[`veryInputData`](#class_audio_streaming_lib_core_1a37f5d5a0e02d4786bc888723a5a39632)`(QByteArray)` 
 
@@ -150,7 +153,11 @@ The library has stopped.
 
 #### `{signal} public void `[`commandXML`](#class_audio_streaming_lib_core_1a1e9388d9d87298d63fff77070bf4caa1)`(QByteArray)` 
 
-Got a XML command from WebServer.
+Got an XML command from WebServer.
+
+#### `{signal} public void `[`warning`](#class_audio_streaming_lib_core_1a07b23a13cd7dd3eec97d3c0edafcaae8)`(QString)` 
+
+The library has generated a warning, but not stopped.
 
 #### `{signal} public void `[`error`](#class_audio_streaming_lib_core_1a9fd8ad0a112fe734602388792f791c93)`(QString)` 
 
@@ -158,9 +165,9 @@ The library has stopped due to an error.
 
 Most times a description of the error is available, otherwise the error is empty.
 
-#### `{slot} public bool `[`start`](#class_audio_streaming_lib_core_1a3d558dcab3b73e51df385b98c9972ef4)`(const `[`StreamingInfo`](#class_streaming_info)` & streaming_info)` 
+#### `{slot} public bool `[`start`](#class_audio_streaming_lib_core_1a03dccda2112a2476ca1d684865382aeb)`(const `[`AudioStreamingLibInfo`](#class_audio_streaming_lib_info)` & streaming_info)` 
 
-Initialize the library with the given *[StreamingInfo](#class_streaming_info)* settings.
+Initialize the library with the given *[AudioStreamingLibInfo](#class_audio_streaming_lib_info)* settings.
 
 #### `{slot} public void `[`stop`](#class_audio_streaming_lib_core_1aa4662f0b655ccc4036bdfbd577037298)`()` 
 
@@ -170,9 +177,17 @@ Stops the library, note that is called by destructor.
 
 Verify if library is currently running.
 
+#### `{slot} public void `[`changeInputDevice`](#class_audio_streaming_lib_core_1a2aaa78c218c5b68bd43e1e24f6f2423c)`(const QAudioDeviceInfo & dev_info)` 
+
+If some input device is already running, change the input device to `dev_info`.
+
+#### `{slot} public void `[`changeOutputDevice`](#class_audio_streaming_lib_core_1a3e3855e0f5a0b42153703f2fbb90d432)`(const QAudioDeviceInfo & dev_info)` 
+
+If some output device is already running, change the output device to `dev_info`.
+
 #### `{slot} public DiscoverClient * `[`discoverInstance`](#class_audio_streaming_lib_core_1aef6c2f05fc0075568598913ef93ee33f)`(int time_to_destroy)` 
 
-Create an instance of class for searching peers on local network and returns a pointer to the instance.
+Create an instance of a class for searching peers on local network and returns a pointer to this instance.
 
 It will be auto deleted before `time_to_destroy` time elapsed(minimum accepted value 1000 ms), also calling the function while discover client instance is running will delete the instance and return a pointer to a new instance.
 
@@ -182,7 +197,7 @@ Start listening state
 
 Start listening state with the given port, auto accept connections choice, optional password and maximum connections (Walkie Talkie Server ignore this option and always accepts only one connection).
 
-**Note:** this **must** be called **after** calling *[start()](#class_audio_streaming_lib_core_1a3d558dcab3b73e51df385b98c9972ef4)* with some server work mode option.
+**Note:** this **must** be called **after** calling *[start()](#class_audio_streaming_lib_core_1a03dccda2112a2476ca1d684865382aeb)* with some server work mode option.
 
 #### `{slot} public void `[`connectToHost`](#class_audio_streaming_lib_core_1a978ba8a79af98f0febd4275a892e59e7)`(const QString & host,quint16 port,const QByteArray & password)` 
 
@@ -190,7 +205,7 @@ Starts the connection with the given host, port, and password if in Encrypted mo
 
 Also used to connect to the WebServer.
 
-**Note:** this **must** be called **after** calling *[start()](#class_audio_streaming_lib_core_1a3d558dcab3b73e51df385b98c9972ef4)* with some client work mode option.
+**Note:** this **must** be called **after** calling *[start()](#class_audio_streaming_lib_core_1a03dccda2112a2476ca1d684865382aeb)* with some client work mode option.
 
 #### `{slot} public void `[`writeCommandXML`](#class_audio_streaming_lib_core_1a06be1e1e77ccdafec6df6fac7df9279f)`(const QByteArray & XML)` 
 
@@ -248,11 +263,11 @@ Returns the current output volume.
 
 #### `{slot} public void `[`setVolume`](#class_audio_streaming_lib_core_1a3e7f6711514e395cb6a45d6975d991c1)`(int volume)` 
 
-Set the output volume with 0 as mute and 100 the loudest volume.
+Set the output volume with 0 as mute and 100 the loudest volume with attenuation and 150 with attenuation ignored.
 
-#### `{slot} public `[`StreamingInfo`](#class_streaming_info)` `[`streamingInfo`](#class_audio_streaming_lib_core_1a8d047b415c0521cab974cdcb8df4fe26)`()` 
+#### `{slot} public `[`AudioStreamingLibInfo`](#class_audio_streaming_lib_info)` `[`audioStreamingLibInfo`](#class_audio_streaming_lib_core_1a99340dc5cc72679aec6c63e557eb2ae6)`()` 
 
-Returns a copy of current state of the *[StreamingInfo](#class_streaming_info)* class.
+Returns a copy of current state of the *[AudioStreamingLibInfo](#class_audio_streaming_lib_info)* class.
 
 #### `{slot} public QList< QHostAddress > `[`connectionsList`](#class_audio_streaming_lib_core_1a942a7595f7923f23b7f325207a7c2e94)`()` 
 
@@ -270,127 +285,140 @@ Function to query the audio format used after the re sampler and used with Opus 
 
 Function to query the audio format used to feed the input data, may be different than *[audioFormat()](#class_audio_streaming_lib_core_1ae4fe05867863a9f7391908fd294722ef)* if using Opus codec.
 
-# class `StreamingInfo` 
+# class `AudioStreamingLibInfo` 
 
-The [StreamingInfo](#class_streaming_info) class contains most settings of the library.
+The [AudioStreamingLibInfo](#class_audio_streaming_lib_info) class contains most settings of the library. This class replaces `StreamingInfo`.
 
-**Note:** You should not keep a copy of it, when needed request it by calling *[AudioStreamingLibCore::streamingInfo()](#class_audio_streaming_lib_core_1a8d047b415c0521cab974cdcb8df4fe26)* function.
+**Note:** You should not keep a copy of it, when needed request it by calling *audioStreamingLibInfo()* function of the *[AudioStreamingLibCore](#class_audio_streaming_lib_core)* class.
 
 ## Summary
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`public inline  `[`StreamingInfo`](#class_streaming_info_1a4e7597b13e470c937cb38182fbb12d13)`()` | Creates the instance and initialize variables.
-`public inline void `[`setNegotiationString`](#class_streaming_info_1a05752e651dc3f528a17959c9e4d7272e)`(const QByteArray & negotiation_string)` | Use this function to prevent conflicts of different applications accessing the library by the same port, search for servers conflicts are also avoided if set the negotiation string.
-`public inline void `[`setID`](#class_streaming_info_1a443558506082fbf590196dab52285b9d)`(const QString & id)` | ID is a friendly name that identifies you.
-`public inline void `[`setWorkMode`](#class_streaming_info_1a9bc89b58504d59ad5f56fe36461de593)`(const StreamingWorkMode & work_mode)` | Sets the work mode of the library.
-`public inline void `[`setTimeToBuffer`](#class_streaming_info_1a1e3863fac65d2c8b44ddf2e290b8d760)`(qint32 ms_time)` | Sets the output audio time to buffer. To play with the lowest delay set it to 0.
-`public inline void `[`setInputDeviceType`](#class_streaming_info_1ab1006da7876d40db53c3b619dc0b77dc)`(const AudioDeviceType & input_type)` | Define if using the internal audio input device, or ignore it and feed input with other data, most useful with callbacks enabled.
-`public inline void `[`setOutputDeviceType`](#class_streaming_info_1ab511a5b6093f48b881e298db6afb5c1c)`(const AudioDeviceType & output_type)` | Define if using the internal audio output device, or ignore it and play output with other output device or not play it at all, also useful with callbacks enabled for recording audio without playing it.
-`public inline void `[`setInputAudioFormat`](#class_streaming_info_1a7243709b1ef800c048ae18ec1cd1232b)`(const QAudioFormat & format)` | Sets the audio input format.
-`public inline void `[`setAudioFormat`](#class_streaming_info_1a142cf5cacb0c8831a6a94bbe2b27d24a)`(const QAudioFormat & format)` | Set the audio format after resampling if using Opus, otherwise equals to audio format.
-`public inline void `[`setInputDeviceInfo`](#class_streaming_info_1a97b4978974a3cfda3828a63a2f176881)`(const QAudioDeviceInfo & dev_info)` | If using `LibraryAudioDevice` set the specific input device.
-`public inline void `[`setOutputDeviceInfo`](#class_streaming_info_1a95ba4b4c9bf4f1f877fb9f17fb619661)`(const QAudioDeviceInfo & dev_info)` | If using `LibraryAudioDevice` set the specific output device.
-`public inline void `[`setOpusBitrate`](#class_streaming_info_1a914e4a7be9de41f6f02a05345e50f831)`(int bitrate)` | Sets Opus bitrate, if not using Opus this value is undefined.
-`public inline void `[`setCallBackEnabled`](#class_streaming_info_1a6eb05bdae542065d84c1fa184b9997b3)`(bool enable)` | Enable callback input and output audio data, you’ll receive the audio through the SIGNALS *inputData()* and *outputData()* and can process the audio and write the audio back with the functions *inputDataBack()* and *outputDataBack()*.
-`public inline void `[`setGetAudioEnabled`](#class_streaming_info_1af4575118b9eb4930b677de5fcf1b3916)`(bool enable)` | Enable get audio input and output, if using Opus returns input audio after resampler in the *veryInputData()* SIGNAL, and output audio immediately before play audio, in the *veryOutputData()* SIGNAL.
-`public inline void `[`setListenAudioInputEnabled`](#class_streaming_info_1a535832511d9274f07c94a329707836d0)`(bool enable)` | If enabled this route the input audio data to the output device, so you can listen what you are streaming.
-`public inline void `[`setEncryptionEnabled`](#class_streaming_info_1a95087d4db0bcd833707d8ceefdc5166f)`(bool enable)` | Sets if encryption is enabled or not, note that the OpenSsl must be available to successfully start a encrypted server or client.
+`public inline  `[`AudioStreamingLibInfo`](#class_audio_streaming_lib_info_1a79b115435d8090b562c3d6c4035fc62e)`()` | Creates the instance and initialize variables.
+`public inline void `[`setNegotiationString`](#class_audio_streaming_lib_info_1a56cf4fa18a859f5d58d84adc905225b8)`(const QByteArray & negotiation_string)` | Use this function to prevent conflicts of different applications accessing the library by the same port, search for servers conflicts are also avoided if set the negotiation string.
+`public inline void `[`setID`](#class_audio_streaming_lib_info_1a59acd66a1cd507d1bf70212dfc829c85)`(const QString & id)` | ID is a friendly name that identifies you.
+`public inline void `[`setWorkMode`](#class_audio_streaming_lib_info_1a0641697027a9600c0312f32ad19f213e)`(const StreamingWorkMode & work_mode)` | Sets the work mode of the library.
+`public inline void `[`setTimeToBuffer`](#class_audio_streaming_lib_info_1aa5ecee9de1a85597fa8fef72cb076f0b)`(qint32 ms_time)` | Sets the output audio time to buffer. To play with the lowest delay set it to 0.
+`public inline void `[`setInputDeviceType`](#class_audio_streaming_lib_info_1a587259cc764961e22a4a4352e15fa370)`(const AudioDeviceType & input_type)` | Define if using the internal audio input device, or ignore it and feed input with other data, most useful with callbacks enabled.
+`public inline void `[`setOutputDeviceType`](#class_audio_streaming_lib_info_1adccbb924ae8da7a183315c0dab697d23)`(const AudioDeviceType & output_type)` | Define if using the internal audio output device, or ignore it and play output with other output device or not play it at all, also useful with callbacks enabled for recording audio without playing it.
+`public inline void `[`setInputAudioFormat`](#class_audio_streaming_lib_info_1a000b0d2f5f4ffbe1fe29427daaaa900f)`(const QAudioFormat & format)` | Sets the audio input format.
+`public inline void `[`setAudioFormat`](#class_audio_streaming_lib_info_1ab15100feb50912c48ef4fe534a231266)`(const QAudioFormat & format)` | Set the audio format after resampling if using Opus, otherwise equals to audio format.
+`public inline void `[`setInputDeviceInfo`](#class_audio_streaming_lib_info_1a899ce93651c3d09a58faccbd2b5074d0)`(const QAudioDeviceInfo & dev_info)` | If using `LibraryAudioDevice` set the specific input device.
+`public inline void `[`setOutputDeviceInfo`](#class_audio_streaming_lib_info_1adba36ae3f6a5b07223853e9e4bab8f7f)`(const QAudioDeviceInfo & dev_info)` | If using `LibraryAudioDevice` set the specific output device.
+`public inline void `[`setOpusBitrate`](#class_audio_streaming_lib_info_1a1cd582c49733c8eedab7151a043589ce)`(int bitrate)` | Sets Opus bitrate, if not using Opus this value is undefined.
+`public inline void `[`setCallBackEnabled`](#class_audio_streaming_lib_info_1a9683deac30e944f19f82eaf3535b868b)`(bool enable)` | Enable callback input and output audio data, you’ll receive the audio through the SIGNALS *inputData()* and *outputData()* and can process the audio and write the audio back with the functions *inputDataBack()* and *outputDataBack()*.
+`public inline void `[`setGetAudioEnabled`](#class_audio_streaming_lib_info_1aac2586bb1236bcfdfea1a0d4785aeb61)`(bool enable)` | Enable get audio input and output, if using Opus returns input audio after resampler in the *veryInputData()* SIGNAL, and output audio immediately before play audio, in the *veryOutputData()* SIGNAL.
+`public inline void `[`setListenAudioInputEnabled`](#class_audio_streaming_lib_info_1a8de58735a4a02534fdde23b5413c620b)`(bool enable)` | If enabled this route the input audio data to the output device, so you can listen what you are streaming.
+`public inline void `[`setEncryptionEnabled`](#class_audio_streaming_lib_info_1a9d6f36b975dff5aff2d194b93eb127f0)`(bool enable)` | Sets if encryption is enabled or not, note that the OpenSsl must be available to successfully start an encrypted server or client.
 
 ## Members
 
-#### `public inline  `[`StreamingInfo`](#class_streaming_info_1a4e7597b13e470c937cb38182fbb12d13)`()` 
+#### `public inline  `[`AudioStreamingLibInfo`](#class_audio_streaming_lib_info_1a79b115435d8090b562c3d6c4035fc62e)`()` 
 
 Creates the instance and initialize variables.
 
-#### `public inline void `[`setNegotiationString`](#class_streaming_info_1a05752e651dc3f528a17959c9e4d7272e)`(const QByteArray & negotiation_string)` 
+#### `public inline void `[`setNegotiationString`](#class_audio_streaming_lib_info_1a56cf4fa18a859f5d58d84adc905225b8)`(const QByteArray & negotiation_string)` 
 
 Use this function to prevent conflicts of different applications accessing the library by the same port, search for servers conflicts are also avoided if set the negotiation string.
 
 Note that the maximum value is 128 bytes.
 
-#### `public inline void `[`setID`](#class_streaming_info_1a443558506082fbf590196dab52285b9d)`(const QString & id)` 
+#### `public inline void `[`setID`](#class_audio_streaming_lib_info_1a59acd66a1cd507d1bf70212dfc829c85)`(const QString & id)` 
 
 ID is a friendly name that identifies you.
 
 Note that the maximum length is 20.
 
-#### `public inline void `[`setWorkMode`](#class_streaming_info_1a9bc89b58504d59ad5f56fe36461de593)`(const StreamingWorkMode & work_mode)` 
+#### `public inline void `[`setWorkMode`](#class_audio_streaming_lib_info_1a0641697027a9600c0312f32ad19f213e)`(const StreamingWorkMode & work_mode)` 
 
 Sets the work mode of the library.
 
 The possible values are:
 
-`Undefined, BroadcastClient, BroadcastServer, WalkieTalkieClient, WalkieTalkieServer, WebClient`
+```cpp
+Undefined
+BroadcastClient
+BroadcastServer
+WalkieTalkieClient
+WalkieTalkieServer
+WebClient
+```
 
 The default value is `Undefined`.
 
-#### `public inline void `[`setTimeToBuffer`](#class_streaming_info_1a1e3863fac65d2c8b44ddf2e290b8d760)`(qint32 ms_time)` 
+#### `public inline void `[`setTimeToBuffer`](#class_audio_streaming_lib_info_1aa5ecee9de1a85597fa8fef72cb076f0b)`(qint32 ms_time)` 
 
 Sets the output audio time to buffer. To play with the lowest delay set it to 0.
 
 **Note:** If you set a value lower than 10 ms it will be reduced to 0 internally.
 
-#### `public inline void `[`setInputDeviceType`](#class_streaming_info_1ab1006da7876d40db53c3b619dc0b77dc)`(const AudioDeviceType & input_type)` 
+#### `public inline void `[`setInputDeviceType`](#class_audio_streaming_lib_info_1a587259cc764961e22a4a4352e15fa370)`(const AudioDeviceType & input_type)` 
 
 Define if using the internal audio input device, or ignore it and feed input with other data, most useful with callbacks enabled.
 
 The possible values are:
 
-`LibraryAudioDevice, CustomAudioDevice`
+```cpp
+LibraryAudioDevice
+CustomAudioDevice
+```
 
 The default is `LibraryAudioDevice`.
 
-#### `public inline void `[`setOutputDeviceType`](#class_streaming_info_1ab511a5b6093f48b881e298db6afb5c1c)`(const AudioDeviceType & output_type)` 
+#### `public inline void `[`setOutputDeviceType`](#class_audio_streaming_lib_info_1adccbb924ae8da7a183315c0dab697d23)`(const AudioDeviceType & output_type)` 
 
 Define if using the internal audio output device, or ignore it and play output with other output device or not play it at all, also useful with callbacks enabled for recording audio without playing it.
 
 The possible values are:
 
-`LibraryAudioDevice, CustomAudioDevice`
+```cpp
+LibraryAudioDevice
+CustomAudioDevice
+```
 
 The default is `LibraryAudioDevice`.
 
-#### `public inline void `[`setInputAudioFormat`](#class_streaming_info_1a7243709b1ef800c048ae18ec1cd1232b)`(const QAudioFormat & format)` 
+#### `public inline void `[`setInputAudioFormat`](#class_audio_streaming_lib_info_1a000b0d2f5f4ffbe1fe29427daaaa900f)`(const QAudioFormat & format)` 
 
 Sets the audio input format.
 
 Only use if in server mode, in client mode it will be got by the server.
 
-#### `public inline void `[`setAudioFormat`](#class_streaming_info_1a142cf5cacb0c8831a6a94bbe2b27d24a)`(const QAudioFormat & format)` 
+#### `public inline void `[`setAudioFormat`](#class_audio_streaming_lib_info_1ab15100feb50912c48ef4fe534a231266)`(const QAudioFormat & format)` 
 
 Set the audio format after resampling if using Opus, otherwise equals to audio format.
 
 **DO NOT** change this setting, it will be automatically filled in client/server modes based on input audio format.
 
-#### `public inline void `[`setInputDeviceInfo`](#class_streaming_info_1a97b4978974a3cfda3828a63a2f176881)`(const QAudioDeviceInfo & dev_info)` 
+#### `public inline void `[`setInputDeviceInfo`](#class_audio_streaming_lib_info_1a899ce93651c3d09a58faccbd2b5074d0)`(const QAudioDeviceInfo & dev_info)` 
 
 If using `LibraryAudioDevice` set the specific input device.
 
-#### `public inline void `[`setOutputDeviceInfo`](#class_streaming_info_1a95ba4b4c9bf4f1f877fb9f17fb619661)`(const QAudioDeviceInfo & dev_info)` 
+#### `public inline void `[`setOutputDeviceInfo`](#class_audio_streaming_lib_info_1adba36ae3f6a5b07223853e9e4bab8f7f)`(const QAudioDeviceInfo & dev_info)` 
 
 If using `LibraryAudioDevice` set the specific output device.
 
-#### `public inline void `[`setOpusBitrate`](#class_streaming_info_1a914e4a7be9de41f6f02a05345e50f831)`(int bitrate)` 
+#### `public inline void `[`setOpusBitrate`](#class_audio_streaming_lib_info_1a1cd582c49733c8eedab7151a043589ce)`(int bitrate)` 
 
 Sets Opus bitrate, if not using Opus this value is undefined.
 
-#### `public inline void `[`setCallBackEnabled`](#class_streaming_info_1a6eb05bdae542065d84c1fa184b9997b3)`(bool enable)` 
+#### `public inline void `[`setCallBackEnabled`](#class_audio_streaming_lib_info_1a9683deac30e944f19f82eaf3535b868b)`(bool enable)` 
 
 Enable callback input and output audio data, you’ll receive the audio through the SIGNALS *inputData()* and *outputData()* and can process the audio and write the audio back with the functions *inputDataBack()* and *outputDataBack()*.
 
-#### `public inline void `[`setGetAudioEnabled`](#class_streaming_info_1af4575118b9eb4930b677de5fcf1b3916)`(bool enable)` 
+#### `public inline void `[`setGetAudioEnabled`](#class_audio_streaming_lib_info_1aac2586bb1236bcfdfea1a0d4785aeb61)`(bool enable)` 
 
 Enable get audio input and output, if using Opus returns input audio after resampler in the *veryInputData()* SIGNAL, and output audio immediately before play audio, in the *veryOutputData()* SIGNAL.
 
-#### `public inline void `[`setListenAudioInputEnabled`](#class_streaming_info_1a535832511d9274f07c94a329707836d0)`(bool enable)` 
+#### `public inline void `[`setListenAudioInputEnabled`](#class_audio_streaming_lib_info_1a8de58735a4a02534fdde23b5413c620b)`(bool enable)` 
 
 If enabled this route the input audio data to the output device, so you can listen what you are streaming.
 
 **Note:** this function have effect only in `BroadcastServer` mode!
 
-#### `public inline void `[`setEncryptionEnabled`](#class_streaming_info_1a95087d4db0bcd833707d8ceefdc5166f)`(bool enable)` 
+#### `public inline void `[`setEncryptionEnabled`](#class_audio_streaming_lib_info_1a9d6f36b975dff5aff2d194b93eb127f0)`(bool enable)` 
 
-Sets if encryption is enabled or not, note that the OpenSsl must be available to successfully start a encrypted server or client.
+Sets if encryption is enabled or not, note that the OpenSsl must be available to successfully start an encrypted server or client.
 
 Generated by [Moxygen](https://sourcey.com/moxygen)
